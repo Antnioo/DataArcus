@@ -67,6 +67,20 @@ walk('.');
 // (0.3.3 GC4) the old addresses of removed pages (scripts/redirect-pages.json) are redirects like go/, not pages
 const REDIRECT_PAGES = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'redirect-pages.json'), 'utf8'));
 for (let i = pages.length - 1; i >= 0; i--) if (REDIRECT_PAGES.includes(pages[i].split(path.sep).join('/'))) pages.splice(i, 1);
+// (WEB1) The unlisted pages (scripts/unlisted-pages.json, the one list: build/, desk/): served, but out of every list and
+// link. Each says noindex, is in neither sitemap.xml nor llms.txt, and no other page links to it.
+const UNLISTED = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'unlisted-pages.json'), 'utf8'));
+for (const u of UNLISTED) {
+  const url = SITE + u.replace(/(^|\/)index\.html$/, '$1'), dir = '/' + u.replace(/index\.html$/, '');
+  ok(exists(u), `unlisted: ${u} has no file`);
+  if (!exists(u)) continue;
+  ok(/<meta name="robots" content="noindex[^"]*"/.test(read(u)), `unlisted: ${u} must say <meta name="robots" content="noindex">`);
+  ok(!locs.some((l) => l === url || l === url + 'index.html'), `unlisted: ${u} is in sitemap.xml`);
+  ok(!llms.includes(url), `unlisted: ${u} is in llms.txt`);
+  const esc = dir.slice(1).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'), linkTo = new RegExp(`href="(https://dataarcus\\.com/|/|(\\.\\./)*)${esc}(index\\.html)?([#?][^"]*)?"`);
+  for (const p of pages) if (p.split(path.sep).join('/') !== u) ok(!linkTo.test(read(p)), `unlisted: ${p} links to ${dir}`);
+}
+ok(exists('desk/index.html') && /<meta name="robots" content="noindex, nofollow"/.test(read('desk/index.html')), 'unlisted: desk/index.html must say noindex, nofollow');
 for (const p of pages) {
   const h = read(p);
   ok(/rel="icon"[^>]*favicon-48\.png/.test(h), `${p}: no 48 px PNG icon`);
@@ -211,9 +225,9 @@ for (const f of ['tools/power-bi-model-health-check.html', 'ar/tools/power-bi-mo
   // every public page has its copy: the pages outside the sitemap are exactly the ones lang-manager's hasArCopy() leaves
   // English (404.html, a -lab page), so the links it rewrites at run time go to copies that exist
   // (0.3.3 IX4) and a page whose Arabic is held (locale-routes.js AR_HELD): in the sitemap, English only, no copy
-  const want = pages.map((p) => p.split(path.sep).join('/')).filter((p) => !p.startsWith('ar/') && !/^404\.html$|-lab\.html$|^build\/index\.html$/.test(p) && !AR_HELD.includes(p)).sort();
+  const want = pages.map((p) => p.split(path.sep).join('/')).filter((p) => !p.startsWith('ar/') && !/^404\.html$|-lab\.html$/.test(p) && !UNLISTED.includes(p) && !AR_HELD.includes(p)).sort();
   for (const p of AR_HELD) ok(locs.includes(SITE + p) && !locs.includes(SITE + 'ar/' + p) && !exists('ar/' + p), `${p}: held (AR_HELD) must be in the sitemap in English only, with no Arabic copy`);
-  ok(JSON.stringify(want) === JSON.stringify([...PAIRS].sort()), `the pages with an Arabic copy (the sitemap) must be every page but 404.html, -lab pages and build/: missing ${want.filter((p) => !PAIRS.includes(p)).join(', ') || '-'}, extra ${PAIRS.filter((p) => !want.includes(p)).join(', ') || '-'}`);
+  ok(JSON.stringify(want) === JSON.stringify([...PAIRS].sort()), `the pages with an Arabic copy (the sitemap) must be every page but 404.html, -lab pages and the unlisted pages (scripts/unlisted-pages.json): missing ${want.filter((p) => !PAIRS.includes(p)).join(', ') || '-'}, extra ${PAIRS.filter((p) => !want.includes(p)).join(', ') || '-'}`);
   for (const f of onDisk) ok(PAIRS.map(arFile).includes(f), `${f}: an Arabic copy with no English page in scripts/ar-pages.mjs PAIRS`);
   for (const en of PAIRS) {
     const ar = arFile(en);

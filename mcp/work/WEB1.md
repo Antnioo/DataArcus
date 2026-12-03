@@ -9,7 +9,7 @@
   Not the sitemap, llms.txt, any nav, footer or link; no Arabic page; no new external script or font.
 - **Expected checks:** `node scripts/test-site-config.mjs` (80 -> 81 pages, sitemap 77 URLs unchanged); `node scripts/csp.mjs`;
   `node scripts/stamps.mjs`; `npm run lint`; `npm test -- site lang-switcher spacing anchors`; screenshots at 360 and 1366.
-- **Resume:** screenshots blocked: attaching Antnioo/adaptive-crm-platform (add_repo, read) was refused by this session's
+- **Resume:** page done with placeholders; screenshots blocked: attaching Antnioo/adaptive-crm-platform (add_repo, read) was refused by this session's
   permission check, so the six feature rows carry labelled placeholders. The PR says so; the owner or hub decides.
 
 ## Plan (written before the work, 2026-12-03)
@@ -22,3 +22,14 @@
 3. The page: hero, three pains, six feature rows, Built for the Gulf, How it starts, five FAQs, closing call (mailto
    hello@dataarcus.com). Site CSS and shared nav/footer; no analytics loader, no AOS, no forms.
 Expected: site config PASS with 81 pages; every other check unchanged.
+
+## Results (2026-12-03)
+- `desk/index.html`: hero, three gaps, six feature rows, Built for the Gulf (WhatsApp marked Coming), How it starts, five
+  FAQs, closing call (mailto hello@dataarcus.com, subject "DataArcus Desk demo"). No analytics, AOS, form or inline script;
+  bootstrap.js and site-navigation.js only. The shared site menu (site.mjs requires it on every page) and a slim footer.
+- Unlisted: robots "noindex, nofollow"; not in sitemap.xml or llms.txt; no page links to /desk/ (all enforced by the new
+  checks in test-site-config.mjs, read from `scripts/unlisted-pages.json`).
+- Measured: test-site-config PASS (81 pages, sitemap 77 URLs); csp.mjs every page current; stamps PASS 1429; npm run lint exit 0; npm test spacing 1123, lang-switcher 1442, anchors 124, gulf-like-for-like 116 PASS;
+  Chromium at 360 and 1366, light and dark scheme: scrollWidth = viewport, no console error. The site is dark only, so the
+  page looks the same under both schemes.
+- Seen, not in scope: screenshots (add_repo refused); Arabic page (needs the owner's yes).

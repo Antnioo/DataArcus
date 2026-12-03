@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-1jAmyYXcRq6zFldLe/GCgIDJBiOONdXjTLgEFMDnDSM=' https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Unlisted (WEB1): in no navigation, footer, sitemap or llms.txt, and no page links here (scripts/unlisted-pages.json). -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://dataarcus.com/desk/" />
+
+  <title>DataArcus Desk: the CRM for car and motorcycle dealers in the Gulf</title>
+  <meta name="description" content="Every enquiry in one Inbox with a clear owner, a reply clock per source, fair lead allocation and an Excel import that always finishes. Arabic and English, on the phone." />
+  <meta name="author" content="DataArcus" />
+
+  <link rel="icon" href="/assets/img/favicon.svg?v=402611c1508a" type="image/svg+xml" />
+  <link rel="icon" href="/assets/img/favicon-48.png?v=9d541928dfb8" sizes="48x48" type="image/png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0a0f1c" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="/assets/css/vendor/bootstrap.min.css?v=d85327d99c7a" rel="stylesheet">
+  <link href="/assets/css/style.min.css?v=db9f3474f158" rel="stylesheet">
+
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.css" as="style" integrity="sha384-4dDVqFXqo6x4FK1oShAJhyqDCxAdfIi+HIlq/A7PaZFeN4LQEs1pnAocMtsPQceu" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.css" rel="stylesheet" integrity="sha384-4dDVqFXqo6x4FK1oShAJhyqDCxAdfIi+HIlq/A7PaZFeN4LQEs1pnAocMtsPQceu" crossorigin="anonymous">
+  </noscript>
+
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+
+  <style>
+    /* The Desk page (WEB1): the site's dark style and shared parts; only the product page's own pieces are here. */
+    .desk-section { padding: var(--space-xl) 0 0; }
+    .desk-section:last-of-type { padding-bottom: var(--page-bottom); }
+    .desk-hero { padding-top: var(--page-top); text-align: center; }
+    .desk-hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    .desk-hero .lead { max-width: 44rem; margin-inline: auto; }
+    .desk-hero .cta-actions { justify-content: center; }
+    .desk-kicker { display: inline-block; color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-xs); }
+    .desk-for { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin-top: var(--space-md); padding: 0; list-style: none; }
+    .desk-for li { border: 1px solid var(--glass-border); background: var(--glass-bg); border-radius: 999px; padding: .35rem .9rem; font-size: .9rem; color: #cbd5e1; }
+    .desk-for i { color: var(--accent); margin-inline-end: .35rem; }
+
+    /* Picture frames: a screenshot of the demo build sits in each. Until the pictures are added, a labelled placeholder. */
+    .desk-shot { margin: 0; }
+    .desk-shot-frame { border: 1px solid var(--glass-border); border-radius: 14px; overflow: hidden; background: var(--dk-3); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+    .desk-shot-bar { display: flex; gap: 6px; padding: 10px 12px; background: rgba(255, 255, 255, .04); border-bottom: 1px solid var(--glass-border); }
+    .desk-shot-bar span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+    .desk-shot-frame img { display: block; width: 100%; height: auto; }
+    .desk-shot-pending { aspect-ratio: 1366 / 768; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-xs); padding: var(--space-md); text-align: center; color: #94a3b8; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .02) 0 12px, transparent 12px 24px); }
+    .desk-shot-pending i { font-size: 2rem; color: var(--accent); }
+    .desk-shot-phone { max-width: 300px; margin-inline: auto; }
+    .desk-shot-phone .desk-shot-frame { border-radius: 28px; }
+    .desk-shot-phone .desk-shot-pending { aspect-ratio: 390 / 780; }
+    .desk-shot figcaption { margin-top: var(--space-xs); font-size: .85rem; color: #94a3b8; text-align: center; }
+    .desk-hero .desk-shot { margin-top: var(--space-lg); }
+
+    .desk-pain { height: 100%; }
+    .desk-pain .desk-quote { font-size: 1.15rem; font-weight: 600; color: #fff; }
+    .desk-pain .desk-fix { color: #cbd5e1; margin-bottom: 0; }
+    .desk-pain .desk-fix strong { color: var(--accent); font-weight: 600; }
+
+    .desk-row + .desk-row { margin-top: var(--space-xl); }
+    .desk-row h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; }
+    .desk-row ul { padding-inline-start: 0; list-style: none; margin-bottom: 0; }
+    .desk-row li { display: flex; gap: .6rem; color: #cbd5e1; margin-bottom: .5rem; }
+    .desk-row li i { color: var(--accent); flex: none; }
+
+    .desk-gulf .glass-card { height: 100%; }
+    .desk-gulf .service-icon { width: 56px; height: 56px; font-size: 1.5rem; border-radius: 14px; margin-bottom: var(--space-sm); }
+    .desk-soon { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #000; background: var(--accent); border-radius: 999px; padding: .1rem .55rem; margin-inline-start: .4rem; vertical-align: middle; }
+
+    .desk-faq h3 { font-size: 1.1rem; font-weight: 600; margin-top: var(--space-md); margin-bottom: var(--space-xs); }
+    .desk-faq p { color: #cbd5e1; margin-bottom: 0; }
+
+    .desk-foot a { color: #94a3b8; }
+    .desk-foot a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="/#hero">
+        <img src="/assets/img/logo.svg" alt="DataArcus logo" width="173" height="40">
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/#services" data-i18n="nav.services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="/portfolio.html" data-i18n="nav.portfolio">Showcases</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tools/" data-i18n="nav.tools">Free Tools</a></li>
+          <li class="nav-item"><a class="nav-link" href="/power-bi-mcp/" data-i18n="nav.agent">AI Agent (beta)</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#about" data-i18n="nav.about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <a href="/#contact" class="btn btn-accent ms-lg-3" data-i18n="nav.consultation">Book a Free Call</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="desk-hero" id="top">
+      <div class="container">
+        <span class="page-badge">DataArcus Desk</span>
+        <h1 class="mt-3 mb-4">No enquiry forgotten.<br>Every reply on time.</h1>
+        <p class="lead text-white-50">The CRM for car and motorcycle dealers in the Gulf, in Arabic and English. Every enquiry lands in one Inbox with a clear owner and a reply clock, so your team knows who answers what, and what is late.</p>
+        <div class="cta-actions mt-4">
+          <a href="mailto:hello@dataarcus.com?subject=DataArcus%20Desk%20demo" class="btn btn-accent"><i class="bi bi-envelope me-2"></i>Ask for a demo</a>
+          <a href="#features" class="btn btn-glass"><i class="bi bi-eye me-2"></i>See it work</a>
+        </div>
+        <ul class="desk-for" aria-label="Who it is for">
+          <li><i class="bi bi-briefcase"></i>Sales managers</li>
+          <li><i class="bi bi-headset"></i>CRM agents</li>
+          <li><i class="bi bi-person-badge"></i>Salespeople</li>
+        </ul>
+        <figure class="desk-shot">
+          <div class="desk-shot-frame">
+            <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: the Desk Inbox, with each enquiry, its source, its owner and its reply clock">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <strong>The Inbox</strong>
+              <span>Screenshot from the demo build</span>
+            </div>
+          </div>
+          <figcaption>One Inbox for WhatsApp, calls, walk-ins, the website and imports.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="desk-section" id="pains">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8 mx-auto text-center">
+            <span class="desk-kicker">What it removes</span>
+            <h2 class="display-6 fw-bold mb-3">Three gaps that cost dealers sales</h2>
+            <p class="lead text-white-50 mb-0">Leads are rarely lost to a better offer. They are lost in the gaps between people, phones and spreadsheets.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="glass-card p-4 desk-pain">
+              <p class="desk-quote">A call nobody logged, so nobody called back.</p>
+              <p class="desk-fix"><strong>With the Desk:</strong> every enquiry, from any source, goes into the Inbox and gets an owner the moment it arrives.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="glass-card p-4 desk-pain">
+              <p class="desk-quote">A customer waiting for a reply buys somewhere else.</p>
+              <p class="desk-fix"><strong>With the Desk:</strong> a reply clock per source shows which customers are waiting and who is late, before the customer gives up.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="glass-card p-4 desk-pain">
+              <p class="desk-quote">Salespeople drop the CRM: too much typing, nothing back for them.</p>
+              <p class="desk-fix"><strong>With the Desk:</strong> a short morning list, quick replies and a phone view that works in the showroom, so the CRM saves them time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-section" id="features">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8 mx-auto text-center">
+            <span class="desk-kicker">Features</span>
+            <h2 class="display-6 fw-bold mb-3">Everything a showroom needs to answer every enquiry</h2>
+            <p class="lead text-white-50 mb-0">Built around how a dealer's day really runs, from the first message to the test drive.</p>
+          </div>
+        </div>
+
+        <div class="row align-items-center g-5 desk-row">
+          <div class="col-lg-5">
+            <span class="desk-kicker">Today</span>
+            <h3 class="mb-3">The morning screen: what needs you now</h3>
+            <p class="text-white-50">Each person opens the Desk to one list: the enquiries waiting for them, the replies that are late, and the follow-ups due today.</p>
+            <ul>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Late replies at the top, not buried in a table</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Managers see the whole team's day at a glance</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <figure class="desk-shot">
+              <div class="desk-shot-frame">
+                <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: the Today screen, with late replies and follow-ups due today">
+                  <i class="bi bi-sunrise" aria-hidden="true"></i><strong>Today</strong><span>Screenshot from the demo build</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="row align-items-center g-5 desk-row flex-lg-row-reverse">
+          <div class="col-lg-5">
+            <span class="desk-kicker">Leads</span>
+            <h3 class="mb-3">Every lead has an owner and a first reply</h3>
+            <p class="text-white-50">Open a lead and see who owns it, where it came from, what the customer asked and when the first reply went out.</p>
+            <ul>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>A reply clock per source: a walk-in and a website form are not the same</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>The full story of the customer in one place</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <figure class="desk-shot">
+              <div class="desk-shot-frame">
+                <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: a lead with its owner, its source and its first reply">
+                  <i class="bi bi-chat-left-text" aria-hidden="true"></i><strong>A lead and its first reply</strong><span>Screenshot from the demo build</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="row align-items-center g-5 desk-row">
+          <div class="col-lg-5">
+            <span class="desk-kicker">Allocate</span>
+            <h3 class="mb-3">Split new leads fairly, in one step</h3>
+            <p class="text-white-50">Allocate shares new enquiries between your salespeople evenly, so nobody hoards the good leads and nobody is left without.</p>
+            <ul>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>See each salesperson's load before you assign</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Every lead leaves with a clear owner</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <figure class="desk-shot">
+              <div class="desk-shot-frame">
+                <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: Allocate, sharing new leads between salespeople">
+                  <i class="bi bi-diagram-3" aria-hidden="true"></i><strong>Allocate</strong><span>Screenshot from the demo build</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="row align-items-center g-5 desk-row flex-lg-row-reverse">
+          <div class="col-lg-5">
+            <span class="desk-kicker">Import</span>
+            <h3 class="mb-3">An Excel import that always finishes</h3>
+            <p class="text-white-50">Bring the sheet you already use, Excel or CSV. The import runs to the end; any row it cannot take comes back with the reason, so you fix that row and move on.</p>
+            <ul>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>No import stopped halfway by one bad row</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>A plain reason for every row left out</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <figure class="desk-shot">
+              <div class="desk-shot-frame">
+                <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: an import summary, with the rows imported and the reasons for the rows left out">
+                  <i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><strong>The import summary</strong><span>Screenshot from the demo build</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="row align-items-center g-5 desk-row">
+          <div class="col-lg-5">
+            <span class="desk-kicker">Arabic and English</span>
+            <h3 class="mb-3">Your team works in its own language</h3>
+            <p class="text-white-50">The same Desk in Arabic, right to left, and in English. Each person picks their language; the leads and the team stay the same.</p>
+            <ul>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Right to left on every screen</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Light and dark, for the showroom and the late shift</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <figure class="desk-shot">
+              <div class="desk-shot-frame">
+                <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: the same screen in Arabic and in English, side by side">
+                  <i class="bi bi-translate" aria-hidden="true"></i><strong>Arabic and English, side by side</strong><span>Screenshot from the demo build</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="row align-items-center g-5 desk-row flex-lg-row-reverse">
+          <div class="col-lg-5">
+            <span class="desk-kicker">On the phone</span>
+            <h3 class="mb-3">Made for the showroom floor</h3>
+            <p class="text-white-50">Salespeople are rarely at a desk. The phone view puts their list, their leads and a quick reply under one thumb.</p>
+            <ul>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Log a walk-in before the customer leaves the showroom</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>See what is late between test drives</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <figure class="desk-shot desk-shot-phone">
+              <div class="desk-shot-frame">
+                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: the Desk on a phone">
+                  <i class="bi bi-phone" aria-hidden="true"></i><strong>The phone view</strong><span>Screenshot from the demo build</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-section desk-gulf" id="gulf">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8 mx-auto text-center">
+            <span class="desk-kicker">Built for the Gulf</span>
+            <h2 class="display-6 fw-bold mb-3">Made for how dealers here sell</h2>
+            <p class="lead text-white-50 mb-0">Arabic, the way showrooms here work, and room for WhatsApp.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4">
+              <div class="service-icon" aria-hidden="true"><i class="bi bi-translate"></i></div>
+              <h3 class="h5 fw-bold">Arabic first</h3>
+              <p class="text-white-50 mb-0">Arabic and English throughout, right to left included.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4">
+              <div class="service-icon" aria-hidden="true"><i class="bi bi-whatsapp"></i></div>
+              <h3 class="h5 fw-bold">WhatsApp <span class="desk-soon">Coming</span></h3>
+              <p class="text-white-50 mb-0">A direct WhatsApp connection is on the way. It is not live yet.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4">
+              <div class="service-icon" aria-hidden="true"><i class="bi bi-cloud-check"></i></div>
+              <h3 class="h5 fw-bold">Hosted in the cloud</h3>
+              <p class="text-white-50 mb-0">Nothing to install or look after. Open it in the browser, on a laptop or a phone.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4">
+              <div class="service-icon" aria-hidden="true"><i class="bi bi-shield-lock"></i></div>
+              <h3 class="h5 fw-bold">Your data stays yours</h3>
+              <p class="text-white-50 mb-0">Your leads and customers belong to your business, not to us.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-section" id="start">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8 mx-auto text-center">
+            <span class="desk-kicker">How it starts</span>
+            <h2 class="display-6 fw-bold mb-3">From your spreadsheet to a working day</h2>
+            <p class="lead text-white-50 mb-0">Three steps, and your team is answering enquiries in the Desk.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="glass-card p-4 h-100 step-card">
+              <div class="step-num">1</div>
+              <h3 class="h5 fw-bold">Import your Excel sheet</h3>
+              <p class="text-white-50 mb-0">Your current leads and customers, from Excel or CSV. The import finishes and tells you about any row it left out.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="glass-card p-4 h-100 step-card">
+              <div class="step-num">2</div>
+              <h3 class="h5 fw-bold">Add your team</h3>
+              <p class="text-white-50 mb-0">Managers, CRM agents and salespeople, each with the view their job needs.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="glass-card p-4 h-100 step-card">
+              <div class="step-num">3</div>
+              <h3 class="h5 fw-bold">Start the day</h3>
+              <p class="text-white-50 mb-0">Everyone opens Today, sees what is waiting for them and replies on time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-section" id="faq">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="text-center">
+              <span class="desk-kicker">Questions</span>
+              <h2 class="display-6 fw-bold mb-3">Questions dealers ask</h2>
+            </div>
+            <div class="desk-faq">
+              <h3>Who is the Desk for?</h3>
+              <p>Car and motorcycle dealers in the Gulf: sales managers who need to see the whole team, CRM agents who take the enquiries, and salespeople who close them.</p>
+              <h3>Does it work in Arabic?</h3>
+              <p>Yes. The Desk works in Arabic, right to left, and in English. Each person picks their own language.</p>
+              <h3>Can we bring the leads we already have?</h3>
+              <p>Yes. Import your Excel or CSV sheet. The import always runs to the end, and any row it cannot take is listed with the reason.</p>
+              <h3>Does it connect to WhatsApp?</h3>
+              <p>A direct WhatsApp connection is coming; it is not live yet. Until then, a WhatsApp enquiry goes into the Inbox like a call or a walk-in, with its owner and its reply clock.</p>
+              <h3>Do we need to install anything?</h3>
+              <p>No. The Desk is hosted in the cloud and opens in the browser, on a laptop or a phone, in light or dark.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-section" id="demo">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center">
+            <div class="glass-card cta">
+              <h2 class="h3 fw-bold mb-3">See the Desk with your own way of selling</h2>
+              <p class="text-white-50 mb-4">Email us a line about your showroom, and we will walk you through the Desk on a call.</p>
+              <div class="cta-actions">
+                <a href="mailto:hello@dataarcus.com?subject=DataArcus%20Desk%20demo" class="btn btn-accent"><i class="bi bi-envelope me-2"></i>Ask for a demo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-5 desk-foot">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <a href="/" class="text-decoration-none"><img src="/assets/img/logo.svg" alt="DataArcus logo" width="173" height="40"></a>
+        <div class="d-flex flex-wrap justify-content-center gap-3 small">
+          <a href="mailto:hello@dataarcus.com" class="text-decoration-none">hello@dataarcus.com</a>
+          <a href="/privacy.html" class="text-decoration-none">Privacy</a>
+        </div>
+        <div class="small text-white-50">&copy; DataArcus. Made in Dubai</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/site-navigation.min.js?v=73f198dd3eb3" defer></script>
+</body>
+</html>
