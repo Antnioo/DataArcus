@@ -29,7 +29,7 @@ Expected: site config PASS with 81 pages; every other check unchanged.
   bootstrap.js and site-navigation.js only. The shared site menu (site.mjs requires it on every page) and a slim footer.
 - Unlisted: robots "noindex, nofollow"; not in sitemap.xml or llms.txt; no page links to /desk/ (all enforced by the new
   checks in test-site-config.mjs, read from `scripts/unlisted-pages.json`).
-- Measured: test-site-config PASS (81 pages, sitemap 77 URLs); csp.mjs every page current; stamps PASS 1429; npm run lint exit 0; npm test spacing 1123, lang-switcher 1442, anchors 124, gulf-like-for-like 116 PASS;
+- Measured: test-site-config PASS (81 pages, sitemap 77 URLs); csp.mjs every page current; stamps PASS 1429; npm run lint exit 0; npm test spacing 1123, lang-switcher 1442, anchors 124, gulf-like-for-like 116, site 652 PASS;
   Chromium at 360 and 1366, light and dark scheme: scrollWidth = viewport, no console error. The site is dark only, so the
   page looks the same under both schemes.
 - Seen, not in scope: screenshots (add_repo refused); Arabic page (needs the owner's yes).
