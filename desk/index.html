@@ -45,17 +45,18 @@
     .desk-for li { border: 1px solid var(--glass-border); background: var(--glass-bg); border-radius: 999px; padding: .35rem .9rem; font-size: .9rem; color: #cbd5e1; }
     .desk-for i { color: var(--accent); margin-inline-end: .35rem; }
 
-    /* Picture frames: a screenshot of the demo build sits in each. Until the pictures are added, a labelled placeholder. */
+    /* Picture frames: screenshots of the Desk's demo build (made-up data only). */
     .desk-shot { margin: 0; }
     .desk-shot-frame { border: 1px solid var(--glass-border); border-radius: 14px; overflow: hidden; background: var(--dk-3); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
     .desk-shot-bar { display: flex; gap: 6px; padding: 10px 12px; background: rgba(255, 255, 255, .04); border-bottom: 1px solid var(--glass-border); }
     .desk-shot-bar span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
     .desk-shot-frame img { display: block; width: 100%; height: auto; }
-    .desk-shot-pending { aspect-ratio: 1366 / 768; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-xs); padding: var(--space-md); text-align: center; color: #94a3b8; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .02) 0 12px, transparent 12px 24px); }
-    .desk-shot-pending i { font-size: 2rem; color: var(--accent); }
     .desk-shot-phone { max-width: 300px; margin-inline: auto; }
     .desk-shot-phone .desk-shot-frame { border-radius: 28px; }
-    .desk-shot-phone .desk-shot-pending { aspect-ratio: 390 / 780; }
+    .desk-shot-card { max-width: 340px; margin-inline: auto; }
+    .desk-import { text-align: center; }
+    .desk-import .service-icon { margin-inline: auto; }
+    .desk-import ul { display: inline-flex; flex-direction: column; text-align: start; }
     .desk-shot figcaption { margin-top: var(--space-xs); font-size: .85rem; color: #94a3b8; text-align: center; }
     .desk-hero .desk-shot { margin-top: var(--space-lg); }
 
@@ -123,13 +124,9 @@
         <figure class="desk-shot">
           <div class="desk-shot-frame">
             <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: the Desk Inbox, with each enquiry, its source, its owner and its reply clock">
-              <i class="bi bi-inbox" aria-hidden="true"></i>
-              <strong>The Inbox</strong>
-              <span>Screenshot from the demo build</span>
-            </div>
+            <img src="/assets/img/desk/inbox-en.webp" width="1366" height="860" alt="The DataArcus Desk Inbox in English with made-up demo data: counters for first replies late, unassigned enquiries and overdue follow-ups, a list of enquiries with how late each is, its source, its owner and the next step, and the salespeople with their open leads" decoding="async">
           </div>
-          <figcaption>One Inbox for WhatsApp, calls, walk-ins, the website and imports.</figcaption>
+          <figcaption>The Inbox in the morning: what is late, who owns it and the next step. Demo build, made-up data.</figcaption>
         </figure>
       </div>
     </section>
@@ -178,21 +175,19 @@
 
         <div class="row align-items-center g-5 desk-row">
           <div class="col-lg-5">
-            <span class="desk-kicker">Today</span>
-            <h3 class="mb-3">The morning screen: what needs you now</h3>
-            <p class="text-white-50">Each person opens the Desk to one list: the enquiries waiting for them, the replies that are late, and the follow-ups due today.</p>
+            <span class="desk-kicker">Insights</span>
+            <h3 class="mb-3">See how the team is doing</h3>
+            <p class="text-white-50">Leads received, first replies within target, calls logged and units sold by salesperson, for the period you choose.</p>
             <ul>
-              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Late replies at the top, not buried in a table</li>
-              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Managers see the whole team's day at a glance</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Filter by source and campaign</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Export the figures for Power BI</li>
             </ul>
           </div>
           <div class="col-lg-7">
             <figure class="desk-shot">
               <div class="desk-shot-frame">
                 <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: the Today screen, with late replies and follow-ups due today">
-                  <i class="bi bi-sunrise" aria-hidden="true"></i><strong>Today</strong><span>Screenshot from the demo build</span>
-                </div>
+                <img src="/assets/img/desk/insights-en.webp" width="1366" height="860" alt="The Desk Performance page with made-up demo data: units sold by model and by salesperson, leads received, first replies within target, qualifying calls and calls logged, with filters for the period, source and campaign" loading="lazy" decoding="async">
               </div>
             </figure>
           </div>
@@ -200,11 +195,11 @@
 
         <div class="row align-items-center g-5 desk-row flex-lg-row-reverse">
           <div class="col-lg-5">
-            <span class="desk-kicker">Leads</span>
-            <h3 class="mb-3">Every lead has an owner and a first reply</h3>
-            <p class="text-white-50">Open a lead and see who owns it, where it came from, what the customer asked and when the first reply went out.</p>
+            <span class="desk-kicker">Customers</span>
+            <h3 class="mb-3">Every customer has an owner and a full timeline</h3>
+            <p class="text-white-50">Open a customer and see who owns them, each enquiry, and every call, assignment and reassignment, newest first. Call, record a call or add a note from the same page.</p>
             <ul>
-              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>A reply clock per source: a walk-in and a website form are not the same</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Two owners on one customer? The Desk shows it and lets you pick one</li>
               <li><i class="bi bi-check2-circle" aria-hidden="true"></i>The full story of the customer in one place</li>
             </ul>
           </div>
@@ -212,9 +207,7 @@
             <figure class="desk-shot">
               <div class="desk-shot-frame">
                 <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: a lead with its owner, its source and its first reply">
-                  <i class="bi bi-chat-left-text" aria-hidden="true"></i><strong>A lead and its first reply</strong><span>Screenshot from the demo build</span>
-                </div>
+                <img src="/assets/img/desk/customer-en.webp" width="1366" height="860" alt="A customer page in the Desk with made-up demo data: the customer and their owners, quick actions to call, record a call, WhatsApp or add a note, their enquiries, and a timeline of every enquiry, call and reassignment" loading="lazy" decoding="async">
               </div>
             </figure>
           </div>
@@ -224,26 +217,24 @@
           <div class="col-lg-5">
             <span class="desk-kicker">Allocate</span>
             <h3 class="mb-3">Split new leads fairly, in one step</h3>
-            <p class="text-white-50">Allocate shares new enquiries between your salespeople evenly, so nobody hoards the good leads and nobody is left without.</p>
+            <p class="text-white-50">Allocate shares new enquiries fairly between your salespeople, so nobody hoards the good leads and nobody is left without.</p>
             <ul>
-              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>See each salesperson's load before you assign</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i>See each salesperson's open leads and what is late before you assign</li>
               <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Every lead leaves with a clear owner</li>
             </ul>
           </div>
           <div class="col-lg-7">
-            <figure class="desk-shot">
+            <figure class="desk-shot desk-shot-card">
               <div class="desk-shot-frame">
-                <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: Allocate, sharing new leads between salespeople">
-                  <i class="bi bi-diagram-3" aria-hidden="true"></i><strong>Allocate</strong><span>Screenshot from the demo build</span>
-                </div>
+                <img src="/assets/img/desk/allocate-en.webp" width="292" height="372" alt="The Salespeople card from the Desk Inbox with made-up names: each salesperson's open leads, late first replies and overdue follow-ups, the unassigned enquiries waiting, and the Allocate button" loading="lazy" decoding="async">
               </div>
             </figure>
           </div>
         </div>
 
-        <div class="row align-items-center g-5 desk-row flex-lg-row-reverse">
-          <div class="col-lg-5">
+        <div class="row desk-row desk-import">
+          <div class="col-lg-8 mx-auto">
+            <div class="service-icon" aria-hidden="true"><i class="bi bi-file-earmark-spreadsheet"></i></div>
             <span class="desk-kicker">Import</span>
             <h3 class="mb-3">An Excel import that always finishes</h3>
             <p class="text-white-50">Bring the sheet you already use, Excel or CSV. The import runs to the end; any row it cannot take comes back with the reason, so you fix that row and move on.</p>
@@ -252,23 +243,13 @@
               <li><i class="bi bi-check2-circle" aria-hidden="true"></i>A plain reason for every row left out</li>
             </ul>
           </div>
-          <div class="col-lg-7">
-            <figure class="desk-shot">
-              <div class="desk-shot-frame">
-                <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: an import summary, with the rows imported and the reasons for the rows left out">
-                  <i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><strong>The import summary</strong><span>Screenshot from the demo build</span>
-                </div>
-              </div>
-            </figure>
-          </div>
         </div>
 
         <div class="row align-items-center g-5 desk-row">
           <div class="col-lg-5">
             <span class="desk-kicker">Arabic and English</span>
             <h3 class="mb-3">Your team works in its own language</h3>
-            <p class="text-white-50">The same Desk in Arabic, right to left, and in English. Each person picks their language; the leads and the team stay the same.</p>
+            <p class="text-white-50">The same Desk in Arabic, right to left, and in English: here, the Inbox from the top of this page in Arabic. Each person picks their language; the leads and the team stay the same.</p>
             <ul>
               <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Right to left on every screen</li>
               <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Light and dark, for the showroom and the late shift</li>
@@ -278,9 +259,7 @@
             <figure class="desk-shot">
               <div class="desk-shot-frame">
                 <div class="desk-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: the same screen in Arabic and in English, side by side">
-                  <i class="bi bi-translate" aria-hidden="true"></i><strong>Arabic and English, side by side</strong><span>Screenshot from the demo build</span>
-                </div>
+                <img src="/assets/img/desk/inbox-ar.webp" width="1366" height="860" alt="The same Desk Inbox in Arabic, right to left, with made-up demo data" loading="lazy" decoding="async">
               </div>
             </figure>
           </div>
@@ -299,9 +278,7 @@
           <div class="col-lg-7">
             <figure class="desk-shot desk-shot-phone">
               <div class="desk-shot-frame">
-                <div class="desk-shot-pending" role="img" aria-label="Screenshot to come: the Desk on a phone">
-                  <i class="bi bi-phone" aria-hidden="true"></i><strong>The phone view</strong><span>Screenshot from the demo build</span>
-                </div>
+                <img src="/assets/img/desk/inbox-phone.webp" width="360" height="720" alt="The Desk Inbox on a phone with made-up demo data: the late counters and the enquiries, each with a First reply or Assign button" loading="lazy" decoding="async">
               </div>
             </figure>
           </div>

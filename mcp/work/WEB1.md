@@ -9,8 +9,7 @@
   Not the sitemap, llms.txt, any nav, footer or link; no Arabic page; no new external script or font.
 - **Expected checks:** `node scripts/test-site-config.mjs` (80 -> 81 pages, sitemap 77 URLs unchanged); `node scripts/csp.mjs`;
   `node scripts/stamps.mjs`; `npm run lint`; `npm test -- site lang-switcher spacing anchors`; screenshots at 360 and 1366.
-- **Resume:** page done with placeholders; screenshots blocked: attaching Antnioo/adaptive-crm-platform (add_repo, read) was refused by this session's
-  permission check, so the six feature rows carry labelled placeholders. The PR says so; the owner or hub decides.
+- **Resume:** pictures in (the hub's commit 4136708 plus a crop for Allocate); PR 148 marked ready; the owner merges.
 
 ## Plan (written before the work, 2026-12-03)
 1. The site's checks treat every page outside build/ as public (sitemap, Arabic copy, switcher). Replace the build/ special
@@ -33,3 +32,12 @@ Expected: site config PASS with 81 pages; every other check unchanged.
   Chromium at 360 and 1366, light and dark scheme: scrollWidth = viewport, no console error. The site is dark only, so the
   page looks the same under both schemes.
 - Seen, not in scope: screenshots (add_repo refused); Arabic page (needs the owner's yes).
+
+## Pictures (2026-12-03, after the hub's commit 4136708)
+- The hub added five screenshots from the Desk's reviewed visual baselines (made-up data). I looked at each one: Northstar Demo
+  Motors, labelled "Made-up data", invented names and brands. The customer page shows a zero-filled demo phone, +971 50 000 0605.
+- Wired in: hero inbox-en; Insights row insights-en (it replaces the Today row, which had no picture); Customers row customer-en
+  (the copy now matches the picture: owners, quick actions, timeline); Allocate row allocate-en.webp (14 KB, the Inbox's
+  Salespeople card cropped from inbox-en); Arabic row inbox-ar; phone row inbox-phone. The import row is text only. No placeholder left.
+- New guard in test-site-config.mjs: no placeholder in desk/, and every <img> there has alt text, an existing file and is
+  under 200 KB (checked red with a placeholder and an empty alt, then green).

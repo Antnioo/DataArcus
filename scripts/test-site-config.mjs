@@ -81,6 +81,17 @@ for (const u of UNLISTED) {
   for (const p of pages) if (p.split(path.sep).join('/') !== u) ok(!linkTo.test(read(p)), `unlisted: ${p} links to ${dir}`);
 }
 ok(exists('desk/index.html') && /<meta name="robots" content="noindex, nofollow"/.test(read('desk/index.html')), 'unlisted: desk/index.html must say noindex, nofollow');
+// (WEB1) the Desk page's pictures: each has alt text, its file exists and weighs under 200 KB; no placeholder is left
+if (exists('desk/index.html')) {
+  const desk = read('desk/index.html'), imgs = [...desk.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+  ok(!/desk-shot-pending|Screenshot to come/.test(desk), 'desk/index.html: a screenshot placeholder is left in the page');
+  for (const t of imgs) {
+    const src = (t.match(/\ssrc="([^"]+)"/) || [])[1] || '', alt = (t.match(/\salt="([^"]*)"/) || [])[1] || '', file = src.replace(/^\//, '').replace(/\?.*$/, '');
+    ok(alt.trim().length > 0, `desk/index.html: ${src} has no alt text`);
+    ok(exists(file), `desk/index.html: ${src} has no file`);
+    if (exists(file)) ok(fs.statSync(path.join(ROOT, file)).size < 200 * 1024, `desk/index.html: ${src} is 200 KB or more`);
+  }
+}
 for (const p of pages) {
   const h = read(p);
   ok(/rel="icon"[^>]*favicon-48\.png/.test(h), `${p}: no 48 px PNG icon`);
