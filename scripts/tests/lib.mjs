@@ -73,7 +73,9 @@ export async function launch() {
 // (0.3.2 BF1) build/ (the unlisted live build page) is English only and loads no language scripts, like the go/ links
 // (0.3.3 IX4) a page whose Arabic is held (locale-routes.js AR_HELD, the one list) is English only until it ships
 const AR_HELD = createRequire(import.meta.url)('../../assets/js/locale-routes.js').AR_HELD.map((p) => p.replace(/^\/+/, ''));
-export const langsOf = (p) => (p.startsWith('ar/') ? ['ar'] : p.startsWith('build/') || AR_HELD.includes(p) ? ['en'] : ['en', 'ar']);
+// (WEB1) every unlisted page (scripts/unlisted-pages.json, the one list: build/, desk/) is English only the same way
+export const UNLISTED = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'unlisted-pages.json'), 'utf8'));
+export const langsOf = (p) => (p.startsWith('ar/') ? ['ar'] : UNLISTED.includes(p) || AR_HELD.includes(p) ? ['en'] : ['en', 'ar']);
 
 // The HTML pages of the site (the go/ short links and the old addresses of removed pages, scripts/redirect-pages.json, are redirects, not pages)
 const REDIRECT_PAGES = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'redirect-pages.json'), 'utf8'));

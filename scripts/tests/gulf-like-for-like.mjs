@@ -257,9 +257,9 @@ export default async function ({ browser, url }) {
     } finally { await a.ctx.close(); }
   }
   {
-    const { pages } = await import('./lib.mjs');
+    const { pages, UNLISTED } = await import('./lib.mjs');
     const LRp = require('../../assets/js/locale-routes.js');
-    const missing = pages().filter((f) => !f.startsWith('build/') && !f.startsWith('go/') && !LRp.AR_HELD.includes('/' + f) && /lang-manager\.min\.js/.test(read(f)) && !guarded(f));
+    const missing = pages().filter((f) => !UNLISTED.includes(f) && !f.startsWith('go/') && !LRp.AR_HELD.includes('/' + f) && /lang-manager\.min\.js/.test(read(f)) && !guarded(f));
     check(!missing.length, `A1 every other page that loads lang-manager carries the Arabic head guard (missing: ${missing.slice(0, 5).join(', ')})`);
   }
 

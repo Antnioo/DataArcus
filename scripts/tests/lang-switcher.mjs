@@ -4,13 +4,13 @@
 //  - English pages load the Arabic letters of the label (without them phones use their own Arabic font, which sits low)
 //  - the Arabic label uses the site's Arabic font, keeps its letters joined, and gets its optical lift
 //  - the English label on Arabic pages stays in Inter with no lift
-import { visitor, pages, langsOf, WAIT } from './lib.mjs';
+import { visitor, pages, langsOf, WAIT, UNLISTED } from './lib.mjs';
 import { createRequire } from 'node:module';
 
 // (0.3.3 LF1, AUD-075) a page whose Arabic is held (locale-routes.js AR_HELD, the one list) has no switcher, like build/:
 // there is no other language to switch to (gulf-like-for-like.mjs A1 checks it has none)
 const HELD = createRequire(import.meta.url)('../../assets/js/locale-routes.js').AR_HELD.map((p) => p.replace(/^\/+/, ''));
-const switched = (p) => !p.startsWith('build/') && !HELD.includes(p);
+const switched = (p) => !UNLISTED.includes(p) && !HELD.includes(p);   // (WEB1) the unlisted pages: build/, desk/
 
 export default async function ({ browser, url }) {
   const problems = []; let checks = 0;
